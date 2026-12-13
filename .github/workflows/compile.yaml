@@ -8,6 +8,7 @@ on:
         required: true
         type: choice
         options:
+        - v2.8.3.65961e2
         - v2.7.19.bb3d6d5
         - v2.7.15.567b8ea
         - v2.7.13.597fa0b
@@ -161,11 +162,16 @@ jobs:
       - name: Copy compiled binaries
         run: |
           for board in $(echo "$BOARDS" | tr ',' ' '); do
-            mkdir artifacts/firmware-${{ env.VERSION_TAG }}/$board
-            cp .pio/build/$board/firmware.bin artifacts/firmware-${{ env.VERSION_TAG }}/$board/firmware.${{ env.VERSION_TAG }}.update.bin || true
-            cp .pio/build/$board/firmware.factory.bin artifacts/firmware-${{ env.VERSION_TAG }}/$board/firmware.${{ env.VERSION_TAG }}.factory.bin || true
-            cp .pio/build/$board/firmware.uf2 artifacts/firmware-${{ env.VERSION_TAG }}/$board/firmware.${{ env.VERSION_TAG }}.uf2 || true
-            cp .pio/build/$board/firmware.zip artifacts/firmware-${{ env.VERSION_TAG }}/$board/firmware.${{ env.VERSION_TAG }}.zip || true
+            src=.pio/build/$board
+            dst=artifacts/firmware-${{ env.VERSION_TAG }}/$board
+            mkdir $dst
+            # Since upstream v2.7.17 the outputs are named firmware-<env>-<version>.*, before that firmware.*
+            prog=firmware
+            for elf in $src/firmware*.elf; do prog=$(basename "$elf" .elf); done
+            cp $src/$prog.bin $dst/firmware.${{ env.VERSION_TAG }}.update.bin || true
+            cp $src/$prog.factory.bin $dst/firmware.${{ env.VERSION_TAG }}.factory.bin || true
+            cp $src/$prog.uf2 $dst/firmware.${{ env.VERSION_TAG }}.uf2 || true
+            cp $src/$prog.zip $dst/firmware.${{ env.VERSION_TAG }}.zip || true
           done
 
       - name: Upload FTP
