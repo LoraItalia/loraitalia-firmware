@@ -1,8 +1,8 @@
 diff --git a/src/graphics/draw/NotificationRenderer.cpp b/src/graphics/draw/NotificationRenderer.cpp
-index 8d76b4592..debf90602 100644
+index 80f0d6fdf..650671c6c 100644
 --- a/src/graphics/draw/NotificationRenderer.cpp
 +++ b/src/graphics/draw/NotificationRenderer.cpp
-@@ -676,7 +676,7 @@ void NotificationRenderer::drawCriticalFaultFrame(OLEDDisplay *display, OLEDDisp
+@@ -946,7 +946,7 @@ void NotificationRenderer::drawCriticalFaultFrame(OLEDDisplay *display, OLEDDisp
      display->drawString(0 + x, 0 + y, tempBuf);
      display->setTextAlignment(TEXT_ALIGN_LEFT);
      display->setFont(FONT_SMALL);
@@ -12,18 +12,18 @@ index 8d76b4592..debf90602 100644
  
  void NotificationRenderer::drawFrameFirmware(OLEDDisplay *display, OLEDDisplayUiState *state, int16_t x, int16_t y)
 diff --git a/src/graphics/draw/UIRenderer.cpp b/src/graphics/draw/UIRenderer.cpp
-index 7ce9d5afe..fdb57be23 100644
+index ed3761fbe..c14704fa4 100644
 --- a/src/graphics/draw/UIRenderer.cpp
 +++ b/src/graphics/draw/UIRenderer.cpp
-@@ -942,7 +942,7 @@ void UIRenderer::drawIconScreen(const char *upperMsg, OLEDDisplay *display, OLED
+@@ -1769,7 +1769,7 @@ void UIRenderer::drawIconScreen(const char *upperMsg, OLEDDisplay *display, OLED
  
      display->setFont(FONT_MEDIUM);
      display->setTextAlignment(TEXT_ALIGN_LEFT);
 -    const char *title = "meshtastic.org";
 +    const char *title = "loraitalia.it";
-     display->drawString(x + getStringCenteredX(title), y + SCREEN_HEIGHT - FONT_HEIGHT_MEDIUM, title);
-     display->setFont(FONT_SMALL);
-     // Draw region in upper left
+ #if defined(BICOLOR_OLED_DISPLAY)
+     additionalYOffset /= 2;
+ #else
 diff --git a/src/graphics/img/icon.xbm b/src/graphics/img/icon.xbm
 index 4e78ae8a1..d1e02ef06 100644
 --- a/src/graphics/img/icon.xbm
@@ -69,19 +69,19 @@ index 4e78ae8a1..d1e02ef06 100644
  #endif
 \ No newline at end of file
 diff --git a/src/graphics/niche/InkHUD/Applets/System/Tips/TipsApplet.cpp b/src/graphics/niche/InkHUD/Applets/System/Tips/TipsApplet.cpp
-index 6cac2644b..e8515f0d9 100644
+index 866d411f5..c4c809d59 100644
 --- a/src/graphics/niche/InkHUD/Applets/System/Tips/TipsApplet.cpp
 +++ b/src/graphics/niche/InkHUD/Applets/System/Tips/TipsApplet.cpp
-@@ -77,7 +77,7 @@ void InkHUD::TipsApplet::onRender(bool full)
+@@ -80,7 +80,7 @@ void InkHUD::TipsApplet::onRender(bool full)
              drawBullet("- set timezone");
  
          cursorY += fontSmall.lineHeight() / 2;
 -        drawBullet("More info at meshtastic.org");
 +        drawBullet("More info at loraitalia.it");
  
-         printAt(0, Y(1.0), "Press button to continue", LEFT, BOTTOM);
+         printAt(0, Y(1.0), continuePrompt, LEFT, BOTTOM);
      } break;
-@@ -215,7 +215,7 @@ void InkHUD::TipsApplet::renderWelcome()
+@@ -275,7 +275,7 @@ void InkHUD::TipsApplet::renderWelcome()
      setFont(fontMedium);
      std::string title;
      if (width() >= 200) // Future proofing: hide if *tiny* display
@@ -91,10 +91,10 @@ index 6cac2644b..e8515f0d9 100644
  
      // Center the block
 diff --git a/src/main.cpp b/src/main.cpp
-index 44885813e..b15517e49 100644
+index d5951c12f..130de6531 100644
 --- a/src/main.cpp
 +++ b/src/main.cpp
-@@ -389,7 +389,7 @@ void setup()
+@@ -469,7 +469,7 @@ void setup()
      powerMonInit();
      serialSinceMsec = millis();
  
@@ -103,10 +103,10 @@ index 44885813e..b15517e49 100644
  
  #if defined(ARCH_ESP32) && defined(BOARD_HAS_PSRAM)
  #ifndef SENSECAP_INDICATOR
-@@ -399,7 +399,7 @@ void setup()
- #endif
- 
- #if defined(DEBUG_MUTE) && defined(DEBUG_PORT)
+@@ -484,7 +484,7 @@ void setup()
+     // Under MESHTASTIC_LOCKDOWN we want the device to look uniformly silent
+     // until the operator authenticates, so skip the banner entirely there.
+ #if defined(DEBUG_MUTE) && defined(DEBUG_PORT) && !defined(MESHTASTIC_LOCKDOWN)
 -    DEBUG_PORT.printf("\r\n\r\n//\\ E S H T /\\ S T / C\r\n");
 +    DEBUG_PORT.printf("\r\n\r\nL O R A I T A L I A\r\n");
      DEBUG_PORT.printf("Version %s for %s from %s\r\n", optstr(APP_VERSION), optstr(APP_ENV), optstr(APP_REPO));

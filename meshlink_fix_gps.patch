@@ -1,8 +1,8 @@
 diff --git a/src/gps/GPS.cpp b/src/gps/GPS.cpp
-index 142241c43..d8b862361 100644
+index 82b7ab061..9678c4c73 100644
 --- a/src/gps/GPS.cpp
 +++ b/src/gps/GPS.cpp
-@@ -1418,7 +1418,12 @@ GPS *GPS::createGps()
+@@ -2295,7 +2295,12 @@ std::unique_ptr<GPS> GPS::createGps()
  
      GpioVirtPin *virtPin = new GpioVirtPin();
      new_gps->enablePin = virtPin; // Always at least populate a virtual pin

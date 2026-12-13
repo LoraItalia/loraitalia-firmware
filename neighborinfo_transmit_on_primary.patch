@@ -1,8 +1,8 @@
 diff --git a/src/modules/NeighborInfoModule.cpp b/src/modules/NeighborInfoModule.cpp
-index eebf428a..546fe5e0 100644
+index c14741fea..ee04125f6 100644
 --- a/src/modules/NeighborInfoModule.cpp
 +++ b/src/modules/NeighborInfoModule.cpp
-@@ -122,7 +122,6 @@ Will be used for broadcast.
+@@ -127,7 +127,6 @@ Will be used for broadcast.
  int32_t NeighborInfoModule::runOnce()
  {
      if (moduleConfig.neighbor_info.transmit_over_lora &&
